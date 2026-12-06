@@ -98,6 +98,9 @@ Keep independent backups of the database and original evidence. The database sto
 
 ## Security and Forensic Limitations
 
+See the [DEIVS static code and security review](SECURITY_REVIEW.md) for reviewed implementation notes, the database-path correction, and recommended follow-up checks.
+
+
 - A matching digest indicates that the bytes read at verification time match the originally recorded digest. It does not establish provenance or acquisition authenticity.
 - The database and its history are local application data, not tamper-proof or cryptographically signed records.
 - The application does not implement hardware write-blocking, forensic disk imaging, trusted timestamps, signed audit logs, or a complete chain-of-custody workflow.
