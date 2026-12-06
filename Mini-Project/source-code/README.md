@@ -1,127 +1,312 @@
-# DEIVS — Digital Evidence Integrity & Verification System
+# DEIVS – Digital Evidence Integrity & Verification System
 
-A Python desktop application for registering digital evidence files, recording SHA-256 hashes, checking file integrity, maintaining local verification history, and generating PDF reports.
+**A Python-Based Digital Forensics Desktop Application**
 
-> **Academic project:** DEIVS is an educational demonstration. It is not a validated forensic acquisition tool or a replacement for formal chain-of-custody procedures.
+DEIVS (Digital Evidence Integrity & Verification System) is a Python-based digital forensics academic project designed to register, manage, archive, restore, and verify the integrity of digital evidence using SHA-256 cryptographic hashing.
+
+The application provides a graphical desktop interface for digital evidence management, integrity verification, verification history tracking, and PDF investigation report generation.
+
+DEIVS is available as a desktop application for **macOS and Windows**, supporting multiple processor architectures.
+
+---
+
+## Project Team
+
+| Name | PRN | Contribution |
+|---|---|---|
+| Pranav Mohan Agrawal | 1272260373 | Software Development & Code Implementation |
+| Rujula Jadhav | 1272261758 | Presentation (PPT) Preparation |
+| Swayam Dakare | 1272261583 | Project Poster Design |
+| Samruddhi Salunke | 1272261145 | Project Presentation |
+
+---
 
 ## Features
 
-- Tkinter graphical interface and a command-line entry point
-- SHA-256 hashing with chunked file reads
-- SQLite storage for evidence metadata and verification history
-- Evidence search, archive, restore, and permanent deletion of archived records
-- Verification results for unchanged, modified, missing, and unreadable files
-- PDF investigation reports generated with ReportLab
-- User-data directory handling for macOS, Windows, and Linux
+### 1. Digital Evidence Registration
+- Register and manage digital evidence files.
+- Generate SHA-256 cryptographic hashes during registration.
+- Store evidence information in a local SQLite database.
 
-## Project Modules
+### 2. SHA-256 Integrity Verification
+- Generate and verify cryptographic hashes.
+- Detect whether registered evidence has been modified.
+- Identify missing or unchanged evidence files.
 
-| File | Responsibility |
+### 3. Evidence Management
+- View, search, and manage registered evidence records.
+- Access evidence details.
+- Archive registered evidence.
+- Restore archived evidence.
+- Permanently delete archived evidence when required.
+
+### 4. Verification History
+- Maintain a record of previous integrity verification activities.
+- Store verification results and timestamps.
+- Review historical verification information.
+
+### 5. PDF Investigation Reports
+- Generate detailed PDF investigation reports.
+- Include evidence information and verification results.
+- Select a custom location to save generated reports.
+- Open generated reports or their containing folder directly.
+
+### 6. Database Management
+- Store evidence records and verification history locally using SQLite.
+- Maintain persistent application data across sessions.
+
+### 7. User Interface
+- Graphical desktop interface developed using Python Tkinter.
+- Dashboard displaying evidence statistics.
+- Navigation between different application modules.
+- Automatic horizontal and vertical scrollbars.
+- Scrollbars appear only when content exceeds the visible area.
+
+---
+
+## Technologies Used
+
+| Technology | Purpose |
 |---|---|
-| `gui.py` | Tkinter desktop interface |
-| `main.py` | Command-line interface |
-| `database.py` | SQLite schema and persistence operations |
-| `evidence_manager.py` | Evidence selection and registration |
-| `hashing.py` | SHA-256 file hashing |
-| `verification.py` | Recalculate hashes and record verification outcomes |
-| `report.py` | PDF investigation report generation |
-| `app_paths.py` | Persistent application-data and report paths |
-| `reset_project.py` | Explicitly confirmed database reset utility |
-| `requirements.txt` | Third-party Python dependencies |
-| `tests/` | Automated regression tests |
+| Python | Core application development |
+| Tkinter | Graphical User Interface |
+| SQLite | Local database management |
+| SHA-256 | Cryptographic hashing |
+| ReportLab | PDF report generation |
+| PyInstaller | Desktop application packaging |
+| Git & GitHub | Version control and project hosting |
+| GitHub Actions | Automated cross-platform application builds |
 
-## Requirements
+---
 
-- Python 3.10 or later
-- pip
-- Tkinter (included with many Python distributions; some Linux distributions package it separately)
-- ReportLab (installed from `requirements.txt`)
+## Application Release – v1.0.0
 
-## Run from This Coursework Repository
+<badge>Latest Release</badge>
 
-From the repository root:
+**DEIVS v1.0.0 – Desktop Application (macOS & Windows)**
+
+Download the application from the official GitHub Releases page:
+
+**[Download DEIVS v1.0.0](https://github.com/pranavagrawalll/DEIVS-Digital-Evidence-Integrity-System/releases/tag/v1.0.0)**
+
+### Available Downloads
+
+Choose the ZIP file matching the operating system and processor architecture.
+
+**macOS**
+- Apple Silicon (ARM64): `DEIVS-macOS.zip`
+- Intel (x86_64): `DEIVS-macOS-Intel.zip`
+
+**Windows**
+- x64 (64-bit): `DEIVS-Windows-x64.zip`
+- x86 (32-bit): `DEIVS-Windows-x86.zip`
+- ARM64: `DEIVS-Windows-ARM64.zip`
+
+All application ZIP files are available in the Assets section of the GitHub release.
+
+---
+
+## Installation Instructions
+
+### macOS – Apple Silicon and Intel
+
+1. Open the [DEIVS v1.0.0 Releases page](https://github.com/pranavagrawalll/DEIVS-Digital-Evidence-Integrity-System/releases/tag/v1.0.0).
+2. Download the appropriate ZIP file:
+   - Apple Silicon: `DEIVS-macOS.zip`
+   - Intel: `DEIVS-macOS-Intel.zip`
+3. Extract the downloaded ZIP file.
+4. Locate `DEIVS.app`.
+5. Open the application.
+
+### macOS Security Notice
+
+DEIVS is an academic project and is currently not signed with an Apple Developer ID certificate or notarized by Apple.
+
+As a result, macOS Gatekeeper may display a security warning when launching the application for the first time.
+
+If macOS displays a warning that the developer cannot be verified, follow these steps:
+
+1. First, try opening `DEIVS.app`.
+2. Open **Apple Menu → System Settings**.
+3. Navigate to **Privacy & Security**.
+4. Scroll down to the **Security** section.
+5. Locate the message indicating that DEIVS was blocked.
+6. Click **Open Anyway**.
+7. Confirm by clicking **Open** when prompted.
+
+Only follow these steps when the application has been downloaded from the official DEIVS GitHub repository and its release.
+
+**Important:** Do not bypass warnings stating that an application will damage your Mac or that the application is damaged.
+
+For additional information, refer to Apple's official support documentation:
+
+[Safely open apps on your Mac – Apple Support](https://support.apple.com/en-in/102445)
+
+### Windows – x64, x86 and ARM64
+
+1. Open the [DEIVS v1.0.0 Releases page](https://github.com/pranavagrawalll/DEIVS-Digital-Evidence-Integrity-System/releases/tag/v1.0.0).
+2. Download the ZIP file matching your Windows architecture:
+   - `DEIVS-Windows-x64.zip`
+   - `DEIVS-Windows-x86.zip`
+   - `DEIVS-Windows-ARM64.zip`
+3. Extract the downloaded ZIP file.
+4. Open the extracted `DEIVS` folder.
+5. Double-click `DEIVS.exe` to launch the application.
+
+### Windows Security Notice
+
+Windows SmartScreen or antivirus software may display a warning because the application is not digitally signed.
+
+Only proceed if the application was downloaded from the official DEIVS GitHub Releases page and the source is trusted. Do not bypass malware or security warnings without verifying the file.
+
+---
+
+## Running from This Coursework Repository
+
+When using the copy stored inside `FY-BTECH-PYTHON-2026-27`, open a terminal at the coursework repository root and run:
 
 ```bash
 cd Mini-Project/source-code
 python -m venv .venv
-```
-
-Activate the environment:
-
-**macOS / Linux**
-```bash
 source .venv/bin/activate
-```
-
-**Windows PowerShell**
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-Install dependencies:
-
-```bash
 python -m pip install -r requirements.txt
-```
-
-Launch the graphical application:
-
-```bash
 python gui.py
 ```
 
-Launch the command-line application instead:
+On Windows PowerShell, activate the environment with `.venv\\Scripts\\Activate.ps1` instead of the macOS/Linux activation command.
 
-```bash
-python main.py
-```
+## Automated Tests
 
-## Run Automated Tests
-
-From the `Mini-Project/source-code` directory, with the virtual environment active:
+From the `Mini-Project/source-code` directory in this coursework repository, run:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-The tests use temporary directories and temporary SQLite databases. They should not modify the application's real user database or evidence files.
+The test suite uses temporary evidence files and temporary SQLite databases. It does not intentionally modify the application's real evidence database.
 
-## Data Locations
+## Security Review and Forensic Limitations
 
-The application stores its SQLite database in the operating system's application-data location under the `DEIVS` directory. Generated reports are stored in the DEIVS reports directory when no custom output path is supplied.
+See [SECURITY_REVIEW.md](SECURITY_REVIEW.md) for the static code review and recommended follow-up checks.
 
-- **macOS:** `~/Library/Application Support/DEIVS/`
-- **Windows:** `%LOCALAPPDATA%\DEIVS\`
-- **Linux:** `$XDG_DATA_HOME/DEIVS/`, or `~/.local/share/DEIVS/` when `XDG_DATA_HOME` is not set
+DEIVS is an educational integrity-checking demonstration, not a validated forensic acquisition or evidence-management platform. A matching SHA-256 digest does not by itself prove file provenance, acquisition completeness, trusted time of acquisition, or database integrity. The application does not implement hardware write-blocking, signed audit records, trusted timestamps, or a complete chain-of-custody workflow. Use validated procedures and independently protected records for real investigations.
 
-Keep independent backups of the database and original evidence. The database stores paths and hashes; it does not preserve a forensic copy of each original file.
+---
 
-## Security and Forensic Limitations
+## Running from Source Code
 
-See the [DEIVS static code and security review](SECURITY_REVIEW.md) for reviewed implementation notes, the database-path correction, and recommended follow-up checks.
+To run DEIVS directly from the source code, follow these steps.
 
+### Prerequisites
 
-- A matching digest indicates that the bytes read at verification time match the originally recorded digest. It does not establish provenance or acquisition authenticity.
-- The database and its history are local application data, not tamper-proof or cryptographically signed records.
-- The application does not implement hardware write-blocking, forensic disk imaging, trusted timestamps, signed audit logs, or a complete chain-of-custody workflow.
-- Files may change while being read or between registration and verification. For critical work, use validated acquisition procedures and independently protected records.
-- Use DEIVS for coursework and demonstrations, not as the sole basis for real-world forensic conclusions.
+- Python 3.10 or later
+- Git
+- pip
 
-## Screenshots
+### Step 1: Clone the Repository
 
-The parent project contains a `screenshots/` folder for genuine screenshots of the running application. See [screenshots guidance](../screenshots/README.md).
+```bash
+git clone https://github.com/pranavagrawalll/DEIVS-Digital-Evidence-Integrity-System.git
+```
 
-## Team
+### Step 2: Navigate to the Project Directory
 
-| Name | Contribution |
-|---|---|
-| Pranav Mohan Agrawal | Software development and code implementation |
-| Rujula Jadhav | Presentation (PPT) preparation |
-| Swayam Dakare | Project poster design |
-| Samruddhi Salunke | Project presentation |
+```bash
+cd DEIVS-Digital-Evidence-Integrity-System
+```
 
-PRNs and other personal details are intentionally not repeated in this technical README.
+### Step 3: Create a Virtual Environment
 
-## Dependencies
+```bash
+python -m venv .venv
+```
 
-The runtime dependency is listed in [requirements.txt](requirements.txt). The automated test suite uses Python's standard-library `unittest` framework.
+Activate the environment.
+
+**macOS / Linux:**
+
+```bash
+source .venv/bin/activate
+```
+
+**Windows:**
+
+```bash
+.venv\Scripts\activate
+```
+
+### Step 4: Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 5: Run the Application
+
+```bash
+python gui.py
+```
+
+---
+
+## Project Structure
+
+```text
+DEIVS/
+│
+├── gui.py                 # Main graphical user interface
+├── database.py            # SQLite database operations
+├── hashing.py             # SHA-256 hashing functionality
+├── report.py              # PDF report generation
+├── app_paths.py           # Application data path management
+├── main.py                # CLI application entry point
+├── verification.py        # Verification functionality
+├── evidence_manager.py    # Evidence management operations
+├── reset_project.py       # Project reset utility
+├── requirements.txt       # Python dependencies
+├── README.md              # Project documentation
+│
+└── .gitignore             # Git ignored files
+```
+
+---
+
+## Data Storage
+
+DEIVS stores its application data locally on the user's computer.
+
+- **Database:** SQLite database containing evidence records and verification history.
+- **Reports:** PDF reports are saved at the location selected by the user.
+- **Application Data:** Persistent application data is maintained in the operating system's application data directory.
+
+The application does not require a cloud database for its core functionality.
+
+**Important:** Keep backups of important evidence files and application database data. Avoid deleting the application data directory if existing records need to be preserved.
+
+---
+
+## Project Information
+
+DEIVS is an academic project developed as part of a group project.
+
+The application is intended for educational and demonstration purposes. It demonstrates digital evidence registration, cryptographic integrity verification, evidence management, and report generation.
+
+It is not intended to replace professional digital forensic tools or certified forensic laboratory procedures.
+
+---
+
+## Release Information
+
+- **Current Version:** v1.0.0
+- **Release Title:** DEIVS v1.0.0 – Desktop Application (macOS & Windows)
+- **Project:** Digital Evidence Integrity & Verification System (DEIVS)
+- **Supported Platforms:** macOS and Windows
+- **Architectures:** Apple Silicon, Intel x86_64, Windows x64, Windows x86 and Windows ARM64
+- **Repository:** [DEIVS – GitHub](https://github.com/pranavagrawalll/DEIVS-Digital-Evidence-Integrity-System)
+- **Releases:** [Download the latest release](https://github.com/pranavagrawalll/DEIVS-Digital-Evidence-Integrity-System/releases)
+
+---
+
+**Developed as an Academic Group Project**
+
+**DEIVS – Digital Evidence Integrity & Verification System**
